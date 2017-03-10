@@ -28,6 +28,14 @@ XDroid-Databinding是XDroid Android快速开发框架的Databinding版本，其�
 
 # Get Started
 
+首先在您的app module 中 添加如下依赖: 
+```groovy
+android {
+    dataBinding {
+        enabled true
+    }
+}
+```
 ### 方式一使用，仅需四步：
 
 #### step1  
@@ -95,3 +103,4 @@ dependencies {
 
 <a name="5"></a>
 # XDroid-Base篇
+其他使用请参照XDroid-Base，详细说明请前往[wiki](https://github.com/fodroid/XDroid-Base/wiki)。
