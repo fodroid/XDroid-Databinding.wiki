@@ -173,8 +173,13 @@ BusFactory.getBus().register(new MsgEvent());
 ```
 <a name="4"></a>
 # Net篇
+在此之前你需要先了解一下下面四个库：
+[Retrofit:https://github.com/square/retrofit](https://github.com/square/retrofit)
+[Okhttp:https://github.com/square/okhttp](https://github.com/square/okhttp)
+[RxJava:https://github.com/ReactiveX/RxJava](https://github.com/ReactiveX/RxJava)
+[RxLifecycle:https://github.com/trello/RxLifecycle](https://github.com/trello/RxLifecycle)
 
-
+## 如何使用
 
 <a name="5"></a>
 # XDroid-Base篇
