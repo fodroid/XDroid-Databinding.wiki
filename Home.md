@@ -9,11 +9,10 @@ XDroid-Databinding是XDroid Android快速开发框架的Databinding版本，其�
 **XDroid-Databinding**主要有这些特性：
 
 * 基于MVC，可快速切换到MVP
-* 提供`XActivity`、`XFragment`等基类，可快速进行开发
-* 完整封装XRecyclerView，可实现绝大部分需求
-* QTContentLayout、XRecyclerContentLayout实现loading、error、empty、content四种状态的自由切换
+* 提供`XActivity`、`XFragment`、`XLazyFragment`等基类，可快速进行开发
 * 内置了`EventBus`，可自由切换到其他事件订阅库
-* 默认使用`okhttputils`作为api请求，可任性切换retrofit等其他库
+* 网络请求为OkHttp+Retrofit2+RxJava2
+* 使用Rxlifecycle管理订阅，防止rx出现内存泄漏
 * 引入三方库极少
 * 使用Google官方Databinding
 * 基于XDroid-Base，包含常用的快速开发工具类。
@@ -37,41 +36,8 @@ android {
     }
 }
 ```
-### 方式一使用，仅需四步：
 
-#### step1  
-
-clone 'XDroid-Base'库到本地:
-```groovy
-git clone https://github.com/fodroid/XDroid-Databinding.git
-```
-
-#### step2
-
-将`library`作为依赖库，在您的app module 中 添加如下依赖:
-```groovy
-compile project(':library')
-```
-
-#### step3
-
-拷贝`conf.gradle`到您的项目根目录，并修改项目gradle文件下引入：
-```groovy
-apply from: "conf.gradle"
-```
-
-并添加:
-
-```groovy
-allprojects {
-    repositories {
-        jcenter()
-        maven { url "https://jitpack.io" }
-    }
-}
-```
-
-### 第二种方式，通过JitPack引入
+### 通过JitPack引入
 
 #### step1 在根目录的gradle文件中配置:
 ```groovy
@@ -196,7 +162,7 @@ XDroid中内置实现了EventBus，使用时只需要调用
 ```java
 BusFactory.getBus().register(this);
 ```
-`XActivity`&`XFragment`已经有默认实现，无需额外调用。
+`XActivity`&`XFragment`&`XLazyFragment`已经有默认实现，无需额外调用。
 
 `EventBus`使用最新的3.0，去了解详情[EventBus](https://github.com/greenrobot/EventBus)
 需要说明的是: 事件类需要实现IEvent接口
@@ -207,7 +173,8 @@ BusFactory.getBus().register(new MsgEvent());
 ```
 <a name="4"></a>
 # Net篇
-网络请求目前基于`okhttputils`，详细说明请前往：[https://github.com/hongyangAndroid/okhttputils](https://github.com/hongyangAndroid/okhttputils)
+
+
 
 <a name="5"></a>
 # XDroid-Base篇
